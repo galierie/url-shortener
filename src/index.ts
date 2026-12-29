@@ -84,6 +84,14 @@ export default {
 					{ status: 405 },
 				);
 			}
+		} else if (pathname !== '/') {
+			try {
+				const redirectUrl = await env.URL_PATH_MAP.get(pathname.slice(1), { type: 'text', cacheTtl: 240 });
+				if (redirectUrl !== null)
+					return Response.redirect(redirectUrl, 308);
+			} catch {
+				return respondWithUnknown();
+			}
 		}
 
 		return await env.ASSETS.fetch(request);
