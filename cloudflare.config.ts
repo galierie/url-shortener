@@ -13,7 +13,10 @@ export default defineConfig({
 			issues: { enabled: true },
 		},
 		env: {
-			WORLD: bindings.text("World"),
+			URL_PATH_MAP: bindings.kv({
+				id: '28b6cd9f013f4158a5bf89acdb16d159',
+				dev: { remote: true },
+			}),
 		},
 	},
 });
