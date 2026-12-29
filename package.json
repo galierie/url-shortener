@@ -6,7 +6,7 @@
 		"dev": "cf dev",
 		"build": "cf build",
 		"deploy": "cf deploy",
-    "prepare": "cf workers types",
+		"prepare": "cf workers types",
 		"check": "cf workers types && vp check",
 		"format": "vp fmt",
 		"test": "vp test",
@@ -25,5 +25,8 @@
 	},
 	"engines": {
 		"node": "^22.19.0 || ^24.11.0 || >=26.0.0"
+	},
+	"dependencies": {
+		"valibot": "^1.6.0"
 	}
 }
