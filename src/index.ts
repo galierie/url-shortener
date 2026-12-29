@@ -77,6 +77,12 @@ export default {
 						return respondWithBadRequest(err);
 					return respondWithUnknown();
 				}
+			} else {
+				const err = new Error('Uh oh! Invalid method.');
+				return Response.json(
+					{ error: err.name, details: err.message },
+					{ status: 405 },
+				);
 			}
 		}
 
