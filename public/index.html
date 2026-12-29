@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+
+  <body>
+    <h1>URL Shortener</h1>
+    <p>This is a URL shortener. Up to you if it actually shortens your URL.</p>
+
+    <form id="form">
+      <label class="flex justify-start gap-2">
+        <span>Slug:</span>
+        <input type="text" name="slug" required />
+        <button id="check-slug" type="button">Check slug if available?</button>
+      </label>
+
+      <label class="flex justify-start gap-2">
+        <span>Redirect URL:</span>
+        <input type="text" name="redirect-url" required />
+      </label>
+
+      <button type="submit">Make URL</button>
+    </form>
+
+    <p id="indicator"></p>
+
+    <script>
+      const form = document.querySelector('#form');
+      const indicator = document.querySelector('#indicator');
+
+      if (form !== null && indicator !== null) {
+        function indicateStatus(text) {
+          const textNode = document.createTextNode(text);
+          indicator.replaceChildren(textNode);
+          return;
+        }
+
+        form.addEventListener('submit', async (evt) => {
+          evt.preventDefault();
+
+          const body = new FormData(form);
+          try {
+            const response = await fetch('/api/link', { method: 'POST', body });
+            const data = await response.json();
+            if (!response.ok) {
+              indicateStatus(data.details);
+              return;
+            }
+
+            indicateStatus(data.message);
+          } catch (err) {
+            indicateStatus(err instanceof Error
+              ? err.message
+              : 'Uh oh! Error making URL. Please try again.');
+          }
+
+          return;
+        });
+
+        const checkSlugBtn = document.querySelector('#check-slug');
+        if (checkSlugBtn !== null) {
+          checkSlugBtn.addEventListener('click', async (evt) => {
+            evt.preventDefault();
+
+            const formData = new FormData(form);
+
+            const slug = formData.get('slug');
+            if (typeof slug !== 'string') {
+              indicateStatus('Uh oh! Invalid input. Please try again.');
+              return;
+            }
+
+            try {
+              const response = await fetch(`/api/link?slug=${encodeURIComponent(slug)}`);
+              const data = await response.json();
+              if (!response.ok) {
+                indicateStatus(data.details);
+                return;
+              }
+
+              indicateStatus(data.message);
+            } catch (err) {
+              indicateStatus(err instanceof Error
+                ? err.message
+                : 'Uh oh! Error checking availability. Please try again.');
+            }
+
+            return;
+          });
+        }
+      }
+    </script>
+  </body>
+</html>

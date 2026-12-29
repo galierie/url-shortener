@@ -1,0 +1,15 @@
+:root {
+  --spacing: 0.25rem;
+}
+
+.flex {
+  display: flex;
+}
+
+.justify-start {
+  justify-content: flex-start;
+}
+
+.gap-2 {
+  gap: calc(var(--spacing) * 2);
+}
