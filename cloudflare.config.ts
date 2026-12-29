@@ -13,10 +13,16 @@ export default defineConfig({
 			issues: { enabled: true },
 		},
 		env: {
+			ASSETS: bindings.assets(),
 			URL_PATH_MAP: bindings.kv({
 				id: '28b6cd9f013f4158a5bf89acdb16d159',
 				dev: { remote: true },
 			}),
+		},
+		assets: {
+			htmlHandling: 'drop-trailing-slash',
+			notFoundHandling: '404-page',
+			runWorkerFirst: ['/*'],
 		},
 	},
 });
